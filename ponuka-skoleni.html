@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ponuka školení (ERC & MSCA) | Národná kancelária Horizont</title>
+    <title>Ponuka školení (ERC &amp; MSCA) | Národná kancelária Horizont</title>
     <style>
         :root {
             --primary-dark: #001233;
             --primary-blue: #002855;
-            --accent-blue: #0466c8;
-            --highlight: #0077b6;
-            --bg-light: #f8fafc;
+            --highlight: #0066a1;
+            --bg-light: #f5f7fa;
+            --surface: #ffffff;
+            --border: #dce3ec;
             --text-main: #1e293b;
-            --text-muted: #64748b;
+            --text-muted: #526071;
         }
 
         * {
@@ -25,14 +26,13 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-light);
             color: var(--text-main);
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
         .top-banner {
             background-color: #031433;
-            padding: 20px 10px;
+            padding: 16px 10px;
             text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .top-banner img {
@@ -47,157 +47,165 @@
             background-color: #001838;
             text-align: center;
             padding: 12px 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         nav a {
             color: #e2e8f0;
             text-decoration: none;
-            margin: 0 15px;
+            margin: 0 14px;
             font-weight: 600;
             font-size: 0.95rem;
-            transition: color 0.2s ease;
         }
 
         nav a:hover, nav a.active {
-            color: #38bdf8;
+            color: #5cc8ff;
         }
 
         header {
-            background: linear-gradient(135deg, #031433 0%, #002855 100%);
+            background: #02183b;
             color: #ffffff;
-            padding: 50px 20px;
+            padding: 46px 20px;
             text-align: center;
+            border-bottom: 3px solid var(--highlight);
         }
 
         header h1 {
-            font-size: 2.4rem;
-            font-weight: 800;
-            margin-bottom: 15px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
         }
 
         header p {
-            font-size: 1.14rem;
-            color: #cbd5e1;
-            max-width: 800px;
+            font-size: 1.08rem;
+            color: #d6e2f0;
+            max-width: 780px;
             margin: 0 auto;
         }
 
         .container {
-            max-width: 1000px;
+            max-width: 980px;
             margin: 0 auto;
-            padding: 50px 20px;
+            padding: 40px 20px 80px;
         }
 
-        .section-block {
-            background: #ffffff;
-            border-radius: 12px;
-            padding: 35px;
-            margin-bottom: 40px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
-            border: 1px solid #e2e8f0;
+        .block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 28px;
+            margin-bottom: 28px;
         }
 
-        .section-block h2 {
+        .block h2 {
             color: var(--primary-dark);
-            font-size: 1.75rem;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #e0f2fe;
-            padding-bottom: 10px;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .target-grid {
+        .block > p {
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .two-col {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
-            margin-top: 25px;
         }
 
-        .target-card {
-            background: #f8fafc;
-            border-radius: 8px;
-            padding: 25px;
-            border-left: 4px solid var(--highlight);
+        .sub-box {
+            background: #f9fbfd;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--highlight);
+            border-radius: 5px;
+            padding: 20px;
         }
 
-        .target-card h3 {
+        .sub-box h3 {
             color: var(--primary-blue);
-            font-size: 1.2rem;
+            font-size: 1.12rem;
+            margin-bottom: 6px;
+        }
+
+        .sub-tag {
+            font-size: 0.88rem;
+            color: var(--highlight);
+            font-weight: 600;
             margin-bottom: 10px;
         }
 
-        .target-card ul {
-            list-style-type: none;
-            padding-left: 0;
+        .sub-box ul {
+            list-style: none;
         }
 
-        .target-card li {
+        .sub-box li {
             position: relative;
-            padding-left: 20px;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-            color: #334155;
+            padding-left: 16px;
+            margin-bottom: 7px;
+            font-size: 0.94rem;
+            color: var(--text-main);
         }
 
-        .target-card li::before {
-            content: "•";
+        .sub-box li::before {
+            content: "–";
             color: var(--highlight);
-            font-weight: bold;
-            font-size: 1.2rem;
             position: absolute;
             left: 0;
-            top: -2px;
         }
 
-        .format-list {
+        .three-col {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
         }
 
-        .format-item {
-            text-align: center;
-            padding: 25px 20px;
-            background: #f1f5f9;
-            border-radius: 10px;
+        .format-box {
+            background: #f9fbfd;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 20px;
         }
 
-        .format-item h4 {
+        .format-box h4 {
             color: var(--primary-dark);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             margin-bottom: 8px;
         }
 
-        .format-item p {
-            font-size: 0.9rem;
+        .format-box p {
+            font-size: 0.93rem;
             color: var(--text-muted);
         }
 
-        .cta-container {
+        .cta-row {
             text-align: center;
-            margin-top: 40px;
+            margin-top: 32px;
         }
 
         .btn-primary {
             display: inline-block;
-            background: linear-gradient(135deg, #0077b6 0%, #0096c7 100%);
-            color: white;
-            padding: 16px 36px;
-            border-radius: 8px;
+            background-color: var(--highlight);
+            color: #ffffff;
+            padding: 13px 30px;
+            border-radius: 5px;
             text-decoration: none;
-            font-weight: 700;
-            font-size: 1rem;
-            box-shadow: 0 4px 14px rgba(0, 119, 182, 0.4);
+            font-weight: 600;
+            font-size: 0.98rem;
+        }
+
+        .btn-primary:hover {
+            background-color: #005282;
         }
 
         footer {
             background-color: var(--primary-dark);
             color: #cbd5e1;
             text-align: center;
-            padding: 40px 20px;
-            font-size: 0.92rem;
-            margin-top: 60px;
+            padding: 32px 20px;
+            font-size: 0.9rem;
         }
 
         footer strong {
@@ -212,12 +220,6 @@
         footer a:hover {
             text-decoration: underline;
         }
-
-        .footer-contacts {
-            margin-top: 10px;
-            font-size: 0.88rem;
-            color: #94a3b8;
-        }
     </style>
 </head>
 <body>
@@ -230,114 +232,101 @@
         <a href="index.html">Domov</a>
         <a href="ponuka-skoleni.html" class="active">Ponuka školení (ERC &amp; MSCA)</a>
         <a href="faq.html">Často kladené otázky</a>
+        <a href="index.html#kontakty">Kontakty</a>
         <a href="index.html#rezervacia">Rezervácia prednášky</a>
     </nav>
 
     <header>
-        <h1>Ponuka tém a schém pre vašu inštitúciu</h1>
-        <p>Prehľad grantov ERC a MSCA, rozpočtových pravidiel a prierezových tém, ktoré vieme odprezentovať bezplatne priamo u vás.</p>
+        <h1>Ponuka tém a školení</h1>
+        <p>Od základného predstavenia schém ERC a MSCA až po praktické písanie projektu, rozpočet a etiku – v rozsahu, aký potrebujete.</p>
     </header>
 
     <div class="container">
 
-        <div class="section-block">
+        <div class="block">
             <h2>1. Grantové schémy: ERC a MSCA</h2>
-            <p>Vysvetlíme, ako schémy fungujú, kto sa môže zapojiť a čo si všímať pri príprave návrhu:</p>
+            <p>Podľa publika spravíme buď rýchly prehľad možností, alebo podrobný rozbor prípravy žiadosti:</p>
 
-            <div class="target-grid">
-                <div class="target-card">
+            <div class="two-col">
+                <div class="sub-box">
                     <h3>Európska výskumná rada (ERC)</h3>
-                    <p style="font-size: 0.9rem; color: var(--highlight); font-weight: 600; margin-bottom: 8px;">Pre výskumníkov</p>
+                    <div class="sub-tag">Pre výskumníkov</div>
                     <ul>
-                        <li>Granty pre začínajúcich, konsolidovaných aj etablovaných výskumníkov a tímy (Starting, Consolidator, Advanced, Synergy).</li>
-                        <li>Dôraz na vedeckú excelentnosť a samostatný výskumný zámer.</li>
-                        <li>Priebeh hodnotenia a príprava na panelový pohovor.</li>
+                        <li>Granty Starting, Consolidator, Advanced a Synergy pre výskumníkov v rôznych fázach kariéry.</li>
+                        <li>Ako postaviť projektový návrh na vedeckej excelentnosti a na čo sa zameriavajú hodnotitelia.</li>
+                        <li>Priebeh hodnotenia a príprava na pohovor.</li>
                     </ul>
                 </div>
 
-                <div class="target-card">
+                <div class="sub-box">
                     <h3>Akcie Marie Skłodowska-Curie (MSCA)</h3>
-                    <p style="font-size: 0.9rem; color: var(--highlight); font-weight: 600; margin-bottom: 8px;">Pre študentov, výskumníkov, univerzity, organizácie aj iné subjekty</p>
+                    <div class="sub-tag">Pre študentov, výskumníkov, univerzity, organizácie aj iné subjekty</div>
                     <ul>
-                        <li><strong>Študenti a PhD. študenti:</strong> doktorandské siete (Doctoral Networks) a financované doktorandské miesta.</li>
+                        <li><strong>Študenti a PhD. študenti:</strong> doktorandské siete (Doctoral Networks) a financované miesta.</li>
                         <li><strong>Výskumníci:</strong> postdoktorandské štipendiá (Postdoctoral Fellowships) a mobilita.</li>
-                        <li><strong>Univerzity, výskumné organizácie a ďalšie subjekty:</strong> výmena pracovníkov (Staff Exchanges), konzorciá a spolupráca s praxou.</li>
+                        <li><strong>Univerzity, výskumné organizácie a ďalšie subjekty:</strong> výmena zamestnancov (Staff Exchanges), konzorciá a spolupráca s praxou.</li>
                     </ul>
                 </div>
             </div>
         </div>
 
-        <div class="section-block">
-            <h2>2. Rozpočet projektu (Budget)</h2>
-            <p>Praktický blok o tom, ako sa v projektoch Horizontu Európa počíta rozpočet a uplatňujú náklady:</p>
+        <div class="block">
+            <h2>2. Rozpočet (budget) a prierezové témy</h2>
+            <p>Tieto časti vieme zaradiť ako samostatný blok alebo priamo do workshopu k príprave projektu:</p>
 
-            <div class="target-grid">
-                <div class="target-card">
-                    <h3>Pravidlá financovania a náklady</h3>
+            <div class="two-col">
+                <div class="sub-box">
+                    <h3>Rozpočet projektu (Budget)</h3>
                     <ul>
-                        <li>Štruktúra rozpočtu a rozdiely medzi jednotlivými schémami.</li>
+                        <li>Ako sa zostavuje rozpočet v ERC a MSCA.</li>
                         <li>Oprávnené náklady, osobné náklady, cestovné a paušálne príspevky.</li>
-                        <li>Najčastejšie chyby pri zostavovaní rozpočtu a ako sa im vyhnúť.</li>
+                        <li>Praktické tipy, na čo si dať pri plánovaní pozor.</li>
                     </ul>
                 </div>
-            </div>
-        </div>
 
-        <div class="section-block">
-            <h2>3. Etika, rodová rovnosť a otvorená veda</h2>
-            <p>Samostatné alebo doplnkové témy, ktoré sú v projektoch Horizontu Európa kľúčové:</p>
-
-            <div class="target-grid">
-                <div class="target-card">
-                    <h3>Etika a integrita výskumu (Ethics &amp; Research Integrity)</h3>
+                <div class="sub-box">
+                    <h3>Etika, gender a open science</h3>
                     <ul>
-                        <li>Etické aspekty výskumu a zásady vedeckej integrity.</li>
-                        <li>Na čo si dať pozor už pri písaní projektového návrhu.</li>
-                    </ul>
-                </div>
-
-                <div class="target-card">
-                    <h3>Rodová rovnosť (Gender) a otvorená veda (Open Science)</h3>
-                    <ul>
-                        <li><strong>Gender:</strong> požiadavky na rodovú rovnosť a zohľadnenie rodového rozmeru vo výskume.</li>
-                        <li><strong>Open Science:</strong> otvorený prístup k publikáciám, správa výskumných dát a princípy otvorenej vedy.</li>
+                        <li><strong>Etika a integrita výskumu:</strong> etické otázky v návrhu a zásady vedeckej integrity.</li>
+                        <li><strong>Rodová rovnosť (Gender):</strong> ako správne uchopiť rodový rozmer vo výskume a v tíme.</li>
+                        <li><strong>Otvorená veda (Open Science):</strong> otvorený prístup k publikáciám a správa výskumných dát.</li>
                     </ul>
                 </div>
             </div>
         </div>
 
-        <div class="section-block">
-            <h2>4. Úroveň a formát školení</h2>
-            <p>Obsah prispôsobíme tomu, či s programom Horizont Európa len začínate, alebo už pripravujete konkrétny návrh – všetky služby sú bezplatné:</p>
+        <div class="block">
+            <h2>3. Úroveň a dĺžka stretnutia</h2>
+            <p>Všetky stretnutia sú bezplatné. Stačí dohodnúť miesto a čas (alebo online) a povedať, čo budú účastníci chcieť počúvať:</p>
 
-            <div class="format-list">
-                <div class="format-item">
-                    <h4>Úvodné prednášky (od základov)</h4>
-                    <p>Prehľad schém ERC a MSCA, základné pravidlá, oprávnenosť a možnosti zapojenia pre študentov, vedcov aj organizácie.</p>
+            <div class="three-col">
+                <div class="format-box">
+                    <h4>Základná prednáška (krátky vstup)</h4>
+                    <p>30 až 90 minút – prehľad schém ERC a MSCA pre začiatočníkov, študentov či širšie publikum na konferencii alebo fakultnom podujatí.</p>
                 </div>
 
-                <div class="format-item">
-                    <h4>Odborné workshopy (písanie projektov)</h4>
-                    <p>Praktická príprava projektového návrhu – štruktúra žiadosti, hodnotiace kritériá, rozpočet, etika a prierezové priority.</p>
+                <div class="format-box">
+                    <h4>Odborný workshop k písaniu projektu</h4>
+                    <p>Pol dňa alebo celý deň – praktická práca na štruktúre žiadosti, písaní jednotlivých častí, rozpočte a etike.</p>
                 </div>
 
-                <div class="format-item">
-                    <h4>Na univerzite, evente aj online</h4>
-                    <p>Prídeme priamo na vaše pracovisko, vystúpime na konferencii či fakultnom podujatí, alebo zorganizujeme online webinár.</p>
+                <div class="format-box">
+                    <h4>Viacdňové školenie o príprave grantu</h4>
+                    <p>Komplexný program pre žiadateľov a projektové tímy, ktorí idú krok za krokom pripravovať konkrétny projektový návrh.</p>
                 </div>
             </div>
         </div>
 
-        <div class="cta-container">
-            <a href="index.html#rezervacia" class="btn-primary">Rezervovať termín pre vašu inštitúciu</a>
+        <div class="cta-row">
+            <a href="index.html#rezervacia" class="btn-primary">Dohodnúť termín a témy</a>
         </div>
 
     </div>
 
     <footer>
-        <p>© <strong>Národná kancelária Horizont</strong> | Centrum vedecko-technických informácií SR (CVTI SR)</p>
-        <p class="footer-contacts">
-            Kontakt: <a href="mailto:nkh@cvtisr.sk">nkh@cvtisr.sk</a> | Web: <a href="https://eraportal.sk" target="_blank">eraportal.sk</a> | Lamačská cesta 8/A, 811 04 Bratislava
+        <p>© <strong>Národná kancelária Horizont</strong> · Centrum vedecko-technických informácií SR (CVTI SR)</p>
+        <p style="margin-top: 6px; font-size: 0.85rem;">
+            Adriana Pálková · Katarína Babaríková (NCP) · <a href="mailto:nkh@cvtisr.sk">nkh@cvtisr.sk</a> · <a href="https://eraportal.sk" target="_blank">eraportal.sk</a>
         </p>
     </footer>
 
