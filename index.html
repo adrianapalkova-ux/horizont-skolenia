@@ -14,6 +14,7 @@
             --border: #e2e8f0;
             --text-main: #1e293b;
             --text-muted: #526071;
+            --font-sans: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         * {
@@ -23,16 +24,30 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: var(--font-sans);
+            font-weight: 400;
+            font-size: 16px;
             background-color: var(--bg-page);
             color: var(--text-main);
-            line-height: 1.7;
+            line-height: 1.65;
             scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, p, a, li, div, span, button {
+            font-family: var(--font-sans);
+        }
+
+        p {
+            font-weight: 400;
+        }
+
+        strong {
+            font-weight: 600;
         }
 
         .top-banner {
             background-color: #031433;
-            padding: 14px 10px;
+            padding: 12px 10px;
             text-align: center;
         }
 
@@ -56,66 +71,163 @@
             text-decoration: none;
             margin: 0 14px;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 15px;
         }
 
         nav a:hover, nav a.active {
             color: #5cc8ff;
         }
 
-        header {
+        /* HORNÝ BANNER S FOTKAMI Z EVENTOV (ŠTÝL HERO SLIDER) */
+        .event-hero {
+            position: relative;
+            width: 100%;
+            height: 440px;
             background-color: #02183b;
-            color: #ffffff;
-            padding: 56px 20px;
-            text-align: center;
+            overflow: hidden;
         }
 
-        .header-content {
-            max-width: 780px;
+        @media (max-width: 768px) {
+            .event-hero {
+                height: 340px;
+            }
+        }
+
+        .hero-slides {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .hero-overlay {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(2, 24, 59, 0.86) 0%, rgba(2, 24, 59, 0.62) 55%, rgba(2, 24, 59, 0.35) 100%);
+            display: flex;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .hero-inner {
+            max-width: 1120px;
+            width: 100%;
             margin: 0 auto;
+            color: #ffffff;
         }
 
-        .kicker {
-            font-size: 0.85rem;
+        .hero-kicker {
+            font-size: 13px;
             letter-spacing: 0.06em;
             text-transform: uppercase;
             color: #93c5fd;
-            margin-bottom: 12px;
             font-weight: 600;
+            margin-bottom: 10px;
         }
 
-        header h1 {
-            font-size: 2.4rem;
+        .hero-inner h1 {
+            font-size: 38px;
             font-weight: 700;
             line-height: 1.2;
-            margin-bottom: 16px;
+            max-width: 660px;
+            margin-bottom: 14px;
         }
 
-        header p {
-            font-size: 1.12rem;
-            color: #d6e2f0;
-            margin-bottom: 28px;
+        @media (max-width: 768px) {
+            .hero-inner h1 {
+                font-size: 28px;
+            }
+        }
+
+        .hero-inner p {
+            font-size: 17px;
+            font-weight: 400;
+            color: #e2e8f0;
+            max-width: 620px;
+            margin-bottom: 24px;
         }
 
         .btn-primary {
             display: inline-block;
             background-color: var(--highlight);
             color: #ffffff;
-            padding: 13px 28px;
+            padding: 12px 26px;
             border-radius: 4px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.98rem;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
         }
 
         .btn-primary:hover {
             background-color: #004e7c;
         }
 
+        .hero-controls {
+            position: absolute;
+            bottom: 16px;
+            right: 24px;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-dot {
+            width: 24px;
+            height: 4px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .hero-dot.active {
+            background-color: #ffffff;
+            width: 36px;
+        }
+
+        .hero-arrow {
+            background-color: rgba(2, 24, 59, 0.7);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 32px;
+            height: 32px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .hero-arrow:hover {
+            background-color: rgba(2, 24, 59, 0.95);
+        }
+
         .page-layout {
             max-width: 1120px;
             margin: 0 auto;
-            padding: 48px 20px 110px;
+            padding: 48px 20px 100px;
             display: grid;
             grid-template-columns: 220px 1fr;
             gap: 48px;
@@ -136,7 +248,8 @@
         }
 
         .sidebar h3 {
-            font-size: 0.85rem;
+            font-size: 13px;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: var(--text-muted);
@@ -154,7 +267,8 @@
         .sidebar a {
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.94rem;
+            font-size: 15px;
+            font-weight: 400;
             display: block;
             padding: 7px 12px;
             border-left: 2px solid transparent;
@@ -190,33 +304,36 @@
         }
 
         .section-block h2 {
-            font-size: 1.7rem;
-            color: var(--primary-dark);
-            margin-bottom: 10px;
+            font-size: 26px;
             font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            line-height: 1.3;
         }
 
         .section-lead {
             color: var(--text-muted);
-            font-size: 1.02rem;
-            margin-bottom: 24px;
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 22px;
         }
 
         .section-block p {
             margin-bottom: 14px;
-            font-size: 1.02rem;
+            font-size: 16px;
+            font-weight: 400;
             color: var(--text-main);
         }
 
         .invite-line {
-            margin-top: 20px;
-            font-size: 1.12rem;
+            margin-top: 18px;
+            font-size: 17px;
             font-weight: 700;
             color: var(--primary-blue);
         }
 
         .item-list {
-            margin-top: 12px;
+            margin-top: 8px;
         }
 
         .item-row {
@@ -230,32 +347,37 @@
         }
 
         .item-row h3 {
-            font-size: 1.15rem;
+            font-size: 18px;
+            font-weight: 600;
             color: var(--primary-blue);
             margin-bottom: 6px;
+            line-height: 1.35;
         }
 
         .item-row p {
             margin-bottom: 0;
             color: var(--text-muted);
-            font-size: 0.98rem;
+            font-size: 15.5px;
+            font-weight: 400;
         }
 
         .people-list {
             display: flex;
             flex-wrap: wrap;
             gap: 36px;
-            margin-top: 12px;
+            margin-top: 10px;
         }
 
         .person h3 {
-            font-size: 1.12rem;
+            font-size: 17px;
+            font-weight: 600;
             color: var(--primary-dark);
             margin-bottom: 2px;
         }
 
         .person p {
-            font-size: 0.95rem;
+            font-size: 15px;
+            font-weight: 400;
             color: var(--text-muted);
             margin-bottom: 0;
         }
@@ -268,13 +390,16 @@
         }
 
         .booking-band h2 {
-            font-size: 1.65rem;
+            font-size: 26px;
+            font-weight: 700;
             color: var(--primary-dark);
             margin-bottom: 8px;
         }
 
         .booking-band p {
             color: var(--text-muted);
+            font-size: 16px;
+            font-weight: 400;
             margin-bottom: 22px;
         }
 
@@ -283,16 +408,19 @@
             color: #cbd5e1;
             text-align: center;
             padding: 32px 20px;
-            font-size: 0.9rem;
+            font-size: 14px;
+            font-weight: 400;
         }
 
         footer strong {
             color: #ffffff;
+            font-weight: 600;
         }
 
         footer a {
             color: #7dd3fc;
             text-decoration: none;
+            font-weight: 400;
         }
 
         footer a:hover {
@@ -314,14 +442,40 @@
         <a href="#rezervacia">Rezervácia prednášky</a>
     </nav>
 
-    <header>
-        <div class="header-content">
-            <div class="kicker">Pilier 1 · Národná kancelária Horizont pre excelentnú vedu</div>
-            <h1>Horizont Európa bližšie k vám</h1>
-            <p>Od krátkeho úvodu až po viacdňové školenie o písaní grantu ERC a MSCA. Prídeme k vám alebo sa spojíme online – bezplatne.</p>
-            <a href="#rezervacia" class="btn-primary">Dohodnúť prednášku alebo workshop</a>
+    <section class="event-hero" aria-label="Fotografie z podujatí Národnej kancelárie Horizont">
+        <div class="hero-slides">
+            <div class="hero-slide active">
+                <img src="https://adrianapalkova-ux.github.io/horizont-skolenia/Obr%C3%A1zok%20(7).png" alt="Prednáška Národnej kancelárie Horizont">
+            </div>
+            <div class="hero-slide">
+                <img src="https://adrianapalkova-ux.github.io/horizont-skolenia/Obr%C3%A1zok%20(6).png" alt="Školenie a prezentácia v sále">
+            </div>
+            <div class="hero-slide">
+                <img src="https://adrianapalkova-ux.github.io/horizont-skolenia/Obr%C3%A1zok%20(5).png" alt="Program podujatia ERC Writing Lab">
+            </div>
+            <div class="hero-slide">
+                <img src="https://adrianapalkova-ux.github.io/horizont-skolenia/Obr%C3%A1zok%20(4).png" alt="Účastníci podujatia na prednáške">
+            </div>
         </div>
-    </header>
+
+        <div class="hero-overlay">
+            <div class="hero-inner">
+                <div class="hero-kicker">Pilier 1 · Národná kancelária Horizont pre excelentnú vedu</div>
+                <h1>Horizont Európa bližšie k vám</h1>
+                <p>Od krátkeho úvodu až po viacdňové školenie o písaní grantu ERC a MSCA. Prídeme k vám alebo sa spojíme online – bezplatne.</p>
+                <a href="#rezervacia" class="btn-primary">Dohodnúť prednášku alebo workshop</a>
+            </div>
+        </div>
+
+        <div class="hero-controls">
+            <button type="button" class="hero-arrow" id="prevSlide" aria-label="Predchádzajúca fotka">‹</button>
+            <button type="button" class="hero-dot active" data-slide="0" aria-label="Fotka 1"></button>
+            <button type="button" class="hero-dot" data-slide="1" aria-label="Fotka 2"></button>
+            <button type="button" class="hero-dot" data-slide="2" aria-label="Fotka 3"></button>
+            <button type="button" class="hero-dot" data-slide="3" aria-label="Fotka 4"></button>
+            <button type="button" class="hero-arrow" id="nextSlide" aria-label="Ďalšia fotka">›</button>
+        </div>
+    </section>
 
     <div class="page-layout">
 
@@ -345,7 +499,7 @@
                     Sme Národná kancelária Horizont pri CVTI SR a pomáhame školám, výskumným pracoviskám aj ďalším organizáciám s grantmi ERC a MSCA.
                 </p>
                 <p>
-                    Stačí dohodnúť miesto a čas, prípadne sa ozvať online a povedať, čo budú účastníci chcieť počúvať. Pokryjeme všetko od úplných základov pre začiatočníkov až po odborné prednášky a workshopy priamo k písaniu projektu, rozpočtu či etike. Môže ísť o krátky vstup v programe podujatia, celodenný workshop aj viacdňové školenie o príprave grantu – všetko bezplatne.
+                    Stačí dohodnúť miesto a čas, prípadne sa ozvať online a povedať, čo budú účastníci chcieť počúvať. Pokryjeme všetko od <strong>úplných základov</strong> pre začiatočníkov až po <strong>odborné prednášky a workshopy priamo k písaniu projektu</strong>, rozpočtu či etike. Môže ísť o krátky vstup v programe podujatia, celodenný workshop aj viacdňové školenie o príprave grantu – všetko bezplatne.
                 </p>
                 <div class="invite-line">
                     Pozvite nás k vám – radi prídeme.
@@ -442,13 +596,38 @@
 
     <footer>
         <p>© <strong>Národná kancelária Horizont</strong> · Centrum vedecko-technických informácií SR (CVTI SR)</p>
-        <p style="margin-top: 6px; font-size: 0.85rem;">
+        <p style="margin-top: 6px; font-size: 13px;">
             Adriana Pálková · Katarína Babaríková (NCP) · <a href="mailto:nkh@cvtisr.sk">nkh@cvtisr.sk</a> · <a href="https://eraportal.sk" target="_blank">eraportal.sk</a>
         </p>
     </footer>
 
     <script>
         window.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.hero-dot');
+            const prevBtn = document.getElementById('prevSlide');
+            const nextBtn = document.getElementById('nextSlide');
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                currentSlide = (index + slides.length) % slides.length;
+                slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+                dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+            }
+
+            if (prevBtn && nextBtn) {
+                prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+                nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+            }
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    showSlide(Number(dot.getAttribute('data-slide')));
+                });
+            });
+
+            setInterval(() => showSlide(currentSlide + 1), 6000);
+
             const sections = document.querySelectorAll('.content-area > div[id]');
             const navLinks = document.querySelectorAll('.sidebar ul li a');
 
