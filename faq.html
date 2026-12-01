@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Často kladené otázky (FAQ) | Národná kancelária Horizont</title>
+    <title>Často kladené otázky | Národná kancelária Horizont</title>
     <style>
         :root {
             --primary-dark: #001233;
             --primary-blue: #002855;
-            --accent-blue: #0466c8;
-            --highlight: #0077b6;
-            --bg-light: #f8fafc;
+            --highlight: #0066a1;
+            --bg-light: #f5f7fa;
+            --surface: #ffffff;
+            --border: #dce3ec;
             --text-main: #1e293b;
-            --text-muted: #64748b;
+            --text-muted: #526071;
         }
 
         * {
@@ -25,14 +26,13 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-light);
             color: var(--text-main);
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
         .top-banner {
             background-color: #031433;
-            padding: 20px 10px;
+            padding: 16px 10px;
             text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .top-banner img {
@@ -47,104 +47,94 @@
             background-color: #001838;
             text-align: center;
             padding: 12px 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         nav a {
             color: #e2e8f0;
             text-decoration: none;
-            margin: 0 15px;
+            margin: 0 14px;
             font-weight: 600;
             font-size: 0.95rem;
-            transition: color 0.2s ease;
         }
 
         nav a:hover, nav a.active {
-            color: #38bdf8;
+            color: #5cc8ff;
         }
 
         header {
-            background: linear-gradient(135deg, #031433 0%, #002855 100%);
+            background: #02183b;
             color: #ffffff;
-            padding: 50px 20px;
+            padding: 46px 20px;
             text-align: center;
+            border-bottom: 3px solid var(--highlight);
         }
 
         header h1 {
-            font-size: 2.4rem;
-            font-weight: 800;
-            margin-bottom: 15px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
         }
 
         header p {
-            font-size: 1.14rem;
-            color: #cbd5e1;
-            max-width: 800px;
+            font-size: 1.08rem;
+            color: #d6e2f0;
+            max-width: 780px;
             margin: 0 auto;
         }
 
         .container {
-            max-width: 900px;
+            max-width: 880px;
             margin: 0 auto;
-            padding: 50px 20px;
+            padding: 40px 20px 80px;
         }
 
         .faq-item {
-            background: #ffffff;
-            border-radius: 10px;
-            padding: 28px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-            border: 1px solid #e2e8f0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--highlight);
+            border-radius: 6px;
+            padding: 22px 24px;
+            margin-bottom: 16px;
         }
 
         .faq-item h3 {
-            color: var(--primary-blue);
-            font-size: 1.25rem;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-        }
-
-        .faq-item h3::before {
-            content: "Q:";
-            color: var(--highlight);
-            font-weight: 800;
-            margin-right: 10px;
-            font-size: 1.1rem;
+            color: var(--primary-dark);
+            font-size: 1.12rem;
+            margin-bottom: 8px;
         }
 
         .faq-item p {
-            color: #334155;
-            font-size: 1rem;
-            line-height: 1.7;
-            padding-left: 28px;
+            color: var(--text-main);
+            font-size: 0.97rem;
         }
 
-        .cta-container {
+        .cta-row {
             text-align: center;
-            margin-top: 50px;
+            margin-top: 34px;
         }
 
         .btn-primary {
             display: inline-block;
-            background: linear-gradient(135deg, #0077b6 0%, #0096c7 100%);
-            color: white;
-            padding: 16px 36px;
-            border-radius: 8px;
+            background-color: var(--highlight);
+            color: #ffffff;
+            padding: 13px 30px;
+            border-radius: 5px;
             text-decoration: none;
-            font-weight: 700;
-            font-size: 1rem;
-            box-shadow: 0 4px 14px rgba(0, 119, 182, 0.4);
+            font-weight: 600;
+            font-size: 0.98rem;
+        }
+
+        .btn-primary:hover {
+            background-color: #005282;
         }
 
         footer {
             background-color: var(--primary-dark);
             color: #cbd5e1;
             text-align: center;
-            padding: 40px 20px;
-            font-size: 0.92rem;
-            margin-top: 60px;
+            padding: 32px 20px;
+            font-size: 0.9rem;
         }
 
         footer strong {
@@ -159,12 +149,6 @@
         footer a:hover {
             text-decoration: underline;
         }
-
-        .footer-contacts {
-            margin-top: 10px;
-            font-size: 0.88rem;
-            color: #94a3b8;
-        }
     </style>
 </head>
 <body>
@@ -177,66 +161,62 @@
         <a href="index.html">Domov</a>
         <a href="ponuka-skoleni.html">Ponuka školení (ERC &amp; MSCA)</a>
         <a href="faq.html" class="active">Často kladené otázky</a>
+        <a href="index.html#kontakty">Kontakty</a>
         <a href="index.html#rezervacia">Rezervácia prednášky</a>
     </nav>
 
     <header>
         <h1>Často kladené otázky</h1>
-        <p>Praktické odpovede k prednáškam, školeniam, témam a rezervácii termínu.</p>
+        <p>Krátke odpovede k témam, dĺžke školení a dohode termínu.</p>
     </header>
 
     <div class="container">
 
         <div class="faq-item">
             <h3>Sú prednášky a školenia bezplatné?</h3>
-            <p>Áno. Všetky prednášky, prezentácie a workshopy poskytuje Národná kancelária Horizont pri CVTI SR <strong>bezplatne</strong>.</p>
+            <p>Áno. Všetky prednášky, workshopy aj viacdňové školenia poskytuje Národná kancelária Horizont pri CVTI SR <strong>bezplatne</strong>.</p>
         </div>
 
         <div class="faq-item">
-            <h3>Sú školenia vhodné aj pre úplných začiatočníkov, alebo aj pre tých, ktorí už píšu projekt?</h3>
-            <p>Pre obe skupiny. Pripravíme úvodné stretnutie od úplných základov (prehľad schém ERC a MSCA a základných pravidiel), ale aj odborný workshop zameraný priamo na prípravu a písanie projektového návrhu, rozpočet a etiku.</p>
+            <h3>Viete spraviť aj základný úvod, aj odborné školenie priamo k písaniu projektu?</h3>
+            <p>Áno. Pripravíme základnú prednášku pre ľudí, ktorí s ERC alebo MSCA len začínajú, ale aj praktické odborné školenie zamerané priamo na to, ako písať projektový návrh, zostaviť rozpočet a zvládnuť etiku či prierezové témy.</p>
         </div>
 
         <div class="faq-item">
-            <h3>Môžete prísť aj na konferenciu alebo iný event?</h3>
-            <p>Áno. Radi prídeme priamo na univerzitu alebo výskumné pracovisko, ale vieme sa zapojiť aj do programu konferencií, seminárov či iných podujatí – alebo spraviť online stretnutie.</p>
+            <h3>Ako dlho môže podujatie trvať – robíte len krátke prednášky alebo aj celodenné a viacdňové školenia?</h3>
+            <p>Rozsah prispôsobíme vám. Môže ísť o krátky 30 – 90 minútový vstup v rámci konferencie či seminára, celodenný workshop, ale aj viacdňové školenie o príprave grantu krok za krokom.</p>
         </div>
 
         <div class="faq-item">
-            <h3>Aké témy viete pokryť?</h3>
-            <p>Zameriavame sa na schémy <strong>ERC</strong> a <strong>MSCA</strong>, ďalej na <strong>rozpočet (budget)</strong> a prierezové oblasti – <strong>etiku a integritu výskumu</strong>, <strong>rodovú rovnosť (gender)</strong> a <strong>otvorenú vedu (open science)</strong>.</p>
+            <h3>Kde sa môžeme stretnúť a čo treba zabezpečiť?</h3>
+            <p>Prídeme priamo k vám na univerzitu, do ústavu, na konferenciu alebo na iný event – stačí dohodnúť miesto a čas. Ak sa stretneme online, stačí povedať, čo budú účastníci chcieť počúvať.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Aké témy pokrývate?</h3>
+            <p>Granty <strong>ERC</strong> a schémy <strong>MSCA</strong>, <strong>rozpočet (budget)</strong>, <strong>etiku a integritu výskumu</strong>, <strong>rodovú rovnosť (gender)</strong> a <strong>otvorenú vedu (open science)</strong>.</p>
         </div>
 
         <div class="faq-item">
             <h3>Pre koho sú stretnutia určené?</h3>
-            <p>Pre študentov, doktorandov, postdoktorandov, výskumníkov, univerzity, výskumné organizácie aj ďalšie subjekty a záujemcov z praxe.</p>
+            <p>Pre študentov, doktorandov, postdoktorandov, etablovaných vedcov, univerzity, výskumné organizácie, projektovú a administratívnu podporu aj neakademické organizácie.</p>
         </div>
 
         <div class="faq-item">
-            <h3>Pre koľko ľudí je školenie vhodné?</h3>
-            <p>Obsah prispôsobíme menšej skupine aj väčšiemu publiku v posluchárni či na podujatí.</p>
+            <h3>Ako vopred sa treba ozvať?</h3>
+            <p>Ideálne aspoň 2 až 3 týždne dopredu cez rezervačný formulár alebo priamo kontaktom (Adriana Pálková, Katarína Babaríková), aby sme doladili termín a program.</p>
         </div>
 
-        <div class="faq-item">
-            <h3>Čo potrebujeme zabezpečiť z našej strany?</h3>
-            <p>Pri prezenčnom stretnutí priestor (miestnosť alebo sálu) a techniku na premietanie prezentácie; pri online forme dohodnutý videonástroj.</p>
-        </div>
-
-        <div class="faq-item">
-            <h3>Ako dlho stretnutie trvá a kedy sa ozvať?</h3>
-            <p>Bežná dĺžka je približne 60 až 90 minút, no pri workshopoch ju vieme prispôsobiť. Formulár odporúčame vyplniť aspoň 2 až 3 týždne vopred, aby sme stihli zosúladiť termín a obsah.</p>
-        </div>
-
-        <div class="cta-container">
-            <a href="index.html#rezervacia" class="btn-primary">Prejsť na rezervačný formulár</a>
+        <div class="cta-row">
+            <a href="index.html#rezervacia" class="btn-primary">Dohodnúť termín cez formulár</a>
         </div>
 
     </div>
 
     <footer>
-        <p>© <strong>Národná kancelária Horizont</strong> | Centrum vedecko-technických informácií SR (CVTI SR)</p>
-        <p class="footer-contacts">
-            Kontakt: <a href="mailto:nkh@cvtisr.sk">nkh@cvtisr.sk</a> | Web: <a href="https://eraportal.sk" target="_blank">eraportal.sk</a> | Lamačská cesta 8/A, 811 04 Bratislava
+        <p>© <strong>Národná kancelária Horizont</strong> · Centrum vedecko-technických informácií SR (CVTI SR)</p>
+        <p style="margin-top: 6px; font-size: 0.85rem;">
+            Adriana Pálková · Katarína Babaríková (NCP) · <a href="mailto:nkh@cvtisr.sk">nkh@cvtisr.sk</a> · <a href="https://eraportal.sk" target="_blank">eraportal.sk</a>
         </p>
     </footer>
 
