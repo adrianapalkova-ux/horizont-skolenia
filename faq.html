@@ -9,11 +9,12 @@
             --primary-dark: #001233;
             --primary-blue: #002855;
             --highlight: #0066a1;
-            --bg-light: #f5f7fa;
-            --surface: #ffffff;
-            --border: #dce3ec;
+            --bg-page: #ffffff;
+            --bg-soft: #f6f8fb;
+            --border: #e2e8f0;
             --text-main: #1e293b;
             --text-muted: #526071;
+            --font-sans: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         * {
@@ -23,15 +24,29 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-light);
+            font-family: var(--font-sans);
+            font-weight: 400;
+            font-size: 16px;
+            background-color: var(--bg-page);
             color: var(--text-main);
             line-height: 1.65;
         }
 
+        h1, h2, h3, p, a, div {
+            font-family: var(--font-sans);
+        }
+
+        p {
+            font-weight: 400;
+        }
+
+        strong {
+            font-weight: 600;
+        }
+
         .top-banner {
             background-color: #031433;
-            padding: 16px 10px;
+            padding: 12px 10px;
             text-align: center;
         }
 
@@ -55,78 +70,125 @@
             text-decoration: none;
             margin: 0 14px;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 15px;
         }
 
         nav a:hover, nav a.active {
             color: #5cc8ff;
         }
 
-        header {
-            background: #02183b;
+        .hero-header {
+            background-color: #02183b;
             color: #ffffff;
-            padding: 46px 20px;
+            padding: 48px 20px 42px;
             text-align: center;
             border-bottom: 3px solid var(--highlight);
         }
 
-        header h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 12px;
+        .hero-header-inner {
+            max-width: 820px;
+            margin: 0 auto;
         }
 
-        header p {
-            font-size: 1.08rem;
+        .hero-kicker {
+            font-size: 13px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #93c5fd;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .hero-header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .hero-header h1 {
+                font-size: 28px;
+            }
+        }
+
+        .hero-header p {
+            font-size: 17px;
+            font-weight: 400;
             color: #d6e2f0;
-            max-width: 780px;
-            margin: 0 auto;
         }
 
         .container {
-            max-width: 880px;
+            max-width: 860px;
             margin: 0 auto;
-            padding: 40px 20px 80px;
+            padding: 48px 20px 90px;
         }
 
-        .faq-item {
-            background: var(--surface);
+        .faq-row {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-row:first-child {
+            padding-top: 0;
+        }
+
+        .faq-row h3 {
+            color: var(--primary-blue);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        .faq-row p {
+            color: var(--text-main);
+            font-size: 16px;
+        }
+
+        .faq-row a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .faq-row a:hover {
+            text-decoration: underline;
+        }
+
+        .booking-band {
+            background-color: var(--bg-soft);
             border: 1px solid var(--border);
-            border-left: 3px solid var(--highlight);
-            border-radius: 6px;
-            padding: 22px 24px;
-            margin-bottom: 16px;
+            padding: 36px 28px;
+            margin-top: 36px;
         }
 
-        .faq-item h3 {
+        .booking-band h2 {
+            font-size: 24px;
+            font-weight: 700;
             color: var(--primary-dark);
-            font-size: 1.12rem;
             margin-bottom: 8px;
         }
 
-        .faq-item p {
-            color: var(--text-main);
-            font-size: 0.97rem;
-        }
-
-        .cta-row {
-            text-align: center;
-            margin-top: 34px;
+        .booking-band p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 20px;
         }
 
         .btn-primary {
             display: inline-block;
             background-color: var(--highlight);
             color: #ffffff;
-            padding: 13px 30px;
-            border-radius: 5px;
+            padding: 12px 26px;
+            border-radius: 4px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.98rem;
+            font-size: 15px;
         }
 
         .btn-primary:hover {
-            background-color: #005282;
+            background-color: #004e7c;
         }
 
         footer {
@@ -134,11 +196,13 @@
             color: #cbd5e1;
             text-align: center;
             padding: 32px 20px;
-            font-size: 0.9rem;
+            font-size: 14px;
+            font-weight: 400;
         }
 
         footer strong {
             color: #ffffff;
+            font-weight: 600;
         }
 
         footer a {
@@ -161,62 +225,66 @@
         <a href="index.html">Domov</a>
         <a href="ponuka-skoleni.html">Ponuka školení (ERC &amp; MSCA)</a>
         <a href="faq.html" class="active">Často kladené otázky</a>
-        <a href="index.html#kontakty">Kontakty</a>
         <a href="index.html#rezervacia">Rezervácia prednášky</a>
     </nav>
 
-    <header>
-        <h1>Často kladené otázky</h1>
-        <p>Krátke odpovede k témam, dĺžke školení a dohode termínu.</p>
+    <header class="hero-header">
+        <div class="hero-header-inner">
+            <div class="hero-kicker">Pilier 1 · Národná kancelária Horizont pre excelentnú vedu</div>
+            <h1>Často kladené otázky</h1>
+            <p>Krátke odpovede k témam, dĺžke školení a dohode termínu.</p>
+        </div>
     </header>
 
-    <div class="container">
+    <main class="container">
 
-        <div class="faq-item">
+        <div class="faq-row">
             <h3>Sú prednášky a školenia bezplatné?</h3>
             <p>Áno. Všetky prednášky, workshopy aj viacdňové školenia poskytuje Národná kancelária Horizont pri CVTI SR <strong>bezplatne</strong>.</p>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-row">
             <h3>Viete spraviť aj základný úvod, aj odborné školenie priamo k písaniu projektu?</h3>
             <p>Áno. Pripravíme základnú prednášku pre ľudí, ktorí s ERC alebo MSCA len začínajú, ale aj praktické odborné školenie zamerané priamo na to, ako písať projektový návrh, zostaviť rozpočet a zvládnuť etiku či prierezové témy.</p>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-row">
             <h3>Ako dlho môže podujatie trvať – robíte len krátke prednášky alebo aj celodenné a viacdňové školenia?</h3>
             <p>Rozsah prispôsobíme vám. Môže ísť o krátky 30 – 90 minútový vstup v rámci konferencie či seminára, celodenný workshop, ale aj viacdňové školenie o príprave grantu krok za krokom.</p>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-row">
             <h3>Kde sa môžeme stretnúť a čo treba zabezpečiť?</h3>
             <p>Prídeme priamo k vám na univerzitu, do ústavu, na konferenciu alebo na iný event – stačí dohodnúť miesto a čas. Ak sa stretneme online, stačí povedať, čo budú účastníci chcieť počúvať.</p>
         </div>
 
-        <div class="faq-item">
-            <h3>Aké témy pokrývate?</h3>
+        <div class="faq-row">
+            <h3>Aké témy viete pokryť?</h3>
             <p>Granty <strong>ERC</strong> a schémy <strong>MSCA</strong>, <strong>rozpočet (budget)</strong>, <strong>etiku a integritu výskumu</strong>, <strong>rodovú rovnosť (gender)</strong> a <strong>otvorenú vedu (open science)</strong>.</p>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-row">
             <h3>Pre koho sú stretnutia určené?</h3>
-            <p>Pre študentov, doktorandov, postdoktorandov, etablovaných vedcov, univerzity, výskumné organizácie, projektovú a administratívnu podporu aj neakademické organizácie.</p>
+            <p>Pre študentov, doktorandov, postdoktorandov, etablovaných vedcov, univerzity, výskumné organizácie, projektovú a administratívnu podporu aj partnerov z neakademického sektora.</p>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-row">
             <h3>Ako vopred sa treba ozvať?</h3>
-            <p>Ideálne aspoň 2 až 3 týždne dopredu cez rezervačný formulár alebo priamo kontaktom (Adriana Pálková, Katarína Babaríková), aby sme doladili termín a program.</p>
+            <p>Ideálne aspoň 2 až 3 týždne dopredu cez rezervačný formulár alebo priamo na naše kontakty (<a href="mailto:adriana.palkova@cvtisr.sk">adriana.palkova@cvtisr.sk</a>, <a href="mailto:katarina.babarikova@cvtisr.sk">katarina.babarikova@cvtisr.sk</a>), aby sme doladili termín a program.</p>
         </div>
 
-        <div class="cta-row">
-            <a href="index.html#rezervacia" class="btn-primary">Dohodnúť termín cez formulár</a>
+        <div class="booking-band">
+            <h2>Dohodnúť termín cez formulár</h2>
+            <p>Stačí vyplniť pár základných údajov na úvodnej stránke a ozveme sa vám.</p>
+            <a href="index.html#rezervacia" class="btn-primary">Prejsť na rezervačný formulár ↗</a>
         </div>
 
-    </div>
+    </main>
 
     <footer>
         <p>© <strong>Národná kancelária Horizont</strong> · Centrum vedecko-technických informácií SR (CVTI SR)</p>
-        <p style="margin-top: 6px; font-size: 0.85rem;">
-            Adriana Pálková · Katarína Babaríková (NCP) · <a href="mailto:nkh@cvtisr.sk">nkh@cvtisr.sk</a> · <a href="https://eraportal.sk" target="_blank">eraportal.sk</a>
+        <p style="margin-top: 6px; font-size: 13px;">
+            Adriana Pálková (<a href="mailto:adriana.palkova@cvtisr.sk">adriana.palkova@cvtisr.sk</a>) · Katarína Babaríková (<a href="mailto:katarina.babarikova@cvtisr.sk">katarina.babarikova@cvtisr.sk</a>) · <a href="https://eraportal.sk" target="_blank">eraportal.sk</a>
         </p>
     </footer>
 
